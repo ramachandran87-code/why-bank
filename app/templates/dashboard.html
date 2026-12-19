@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="welcome">
+    <div>
+        <p class="welcome-label">CUSTOMER PORTAL</p>
+        <h1>Welcome back, <span id="customer-name">Customer</span></h1>
+        <p>Your secure digital banking experience starts here.</p>
+        <p class="customer-id">Customer ID: <span id="customer-id">Loading...</span></p>
+    </div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        Account Services Active
+    </div>
+</section>
+
+<section class="summary-cards">
+
+    <div class="card balance-card">
+        <p>Total Available Balance</p>
+        <h2 id="total-balance">₹0.00</h2>
+        <span>Across all your accounts</span>
+    </div>
+
+    <div class="card">
+        <p>Bank Accounts</p>
+        <h2 id="total-accounts">0</h2>
+        <span>Your registered accounts</span>
+    </div>
+
+    <div class="card">
+        <p>Beneficiaries</p>
+        <h2 id="total-beneficiaries">0</h2>
+        <span>Your saved beneficiaries</span>
+    </div>
+
+</section>
+
+<section class="quick-actions">
+    <div class="section-heading">
+        <h2>Banking Services</h2>
+        <p>Access your banking services</p>
+    </div>
+
+    <div class="action-grid">
+
+        <button onclick="window.location.href='/banking#transfer'">
+            <span>↗</span>
+            Money Transfer
+        </button>
+
+        <button onclick="window.location.href='/banking#qr'">
+            <span>▦</span>
+            QR Payment
+        </button>
+
+        <button onclick="window.location.href='/banking#statements'">
+            <span>▤</span>
+            Statements
+        </button>
+
+        <button onclick="window.location.href='/banking#beneficiaries'">
+            <span>♙</span>
+            Beneficiaries
+        </button>
+
+        <button onclick="window.location.href='/banking#accounts'">
+            <span>▣</span>
+            My Accounts
+        </button>
+
+        <button onclick="window.location.href='/banking#transactions'">
+            <span>↻</span>
+            Transactions
+        </button>
+
+    </div>
+</section>
+
+<section class="transactions">
+    <div class="section-heading">
+        <h2>Recent Transactions</h2>
+        <p>Your latest banking activity</p>
+    </div>
+
+    <div id="transaction-list">
+        <p>Loading transactions...</p>
+    </div>
+</section>
+
+<script src="/static/js/dashboard.js"></script>
+
+{% endblock %}

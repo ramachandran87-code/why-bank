@@ -1,0 +1,17 @@
+
+[
+  {
+    "Create": {
+      "IndexName": "CustomerTransactionsIndex",
+      "KeySchema": [
+        {
+          "AttributeName": "customer_id",
+          "KeyType": "HASH"
+        }
+      ],
+      "Projection": {
+        "ProjectionType": "ALL"
+      }
+    }
+  }
+]

@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+    <p class="welcome-label">CUSTOMER SERVICES</p>
+    <h1>Banking Services</h1>
+    <p>Manage your accounts and use your WHY BANK services.</p>
+</section>
+
+<div class="service-layout">
+    <aside class="service-menu">
+        <a href="#accounts">My Accounts</a>
+        <a href="#transfer">Money Transfer</a>
+        <a href="#beneficiaries">Beneficiaries</a>
+        <a href="#qr">QR Payments</a>
+        <a href="#statements">Statements</a>
+        <a href="#transactions">Transactions</a>
+        <a href="#pin">Transaction PIN</a>
+        <a href="#profile">My Profile</a>
+    </aside>
+
+    <div class="service-content">
+        <section class="service-panel" id="accounts">
+            <h2>My Accounts</h2>
+            <p class="muted">Create and view your demo bank accounts.</p>
+            <form id="create-account-form" class="inline-form">
+                <label>Account type
+                    <select id="account-type">
+                        <option value="SAVINGS">Savings</option>
+                        <option value="CURRENT">Current</option>
+                    </select>
+                </label>
+                <button type="submit">Create Account</button>
+            </form>
+            <div id="accounts-list" class="result-area">Loading accounts...</div>
+            <form id="demo-fund-form" class="inline-form">
+                <label>Account number
+                    <input id="demo-account" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" required>
+                </label>
+                <label>Demo amount (₹)
+                    <input id="demo-amount" type="number" min="1" max="100000" step="0.01" required>
+                </label>
+                <button type="submit">Add Demo Funds</button>
+            </form>
+            <p class="notice">Demo funds are simulated only. They are not real deposits.</p>
+        </section>
+
+        <section class="service-panel" id="transfer">
+            <h2>Money Transfer</h2>
+            <p class="muted">Transfer simulated funds to another active WHY BANK account.</p>
+            <form id="service-transfer-form" class="service-form">
+                <label>Receiver account number
+                    <input id="service-receiver-account" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" required>
+                </label>
+                <label>Amount (₹)
+                    <input id="service-transfer-amount" type="number" min="0.01" max="1000000" step="0.01" required>
+                </label>
+                <label>Transaction PIN
+                    <input id="service-transfer-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
+                </label>
+                <label>Description
+                    <input id="service-transfer-description" maxlength="100" value="Bank transfer">
+                </label>
+                <button type="submit">Transfer Money</button>
+            </form>
+        </section>
+
+        <section class="service-panel" id="beneficiaries">
+            <h2>Beneficiary Management</h2>
+            <form id="add-beneficiary-form" class="inline-form">
+                <label>Account number
+                    <input id="beneficiary-account" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" required>
+                </label>
+                <label>Nickname
+                    <input id="beneficiary-nickname" minlength="2" maxlength="50" required>
+                </label>
+                <button type="submit">Add Beneficiary</button>
+            </form>
+            <div id="beneficiaries-list" class="result-area">Loading beneficiaries...</div>
+        </section>
+
+        <section class="service-panel" id="qr">
+            <h2>WHY BANK QR Payments</h2>
+            <p class="muted">Generate a QR code for your account or pay using a WHY BANK QR payload.</p>
+            <form id="generate-qr-form" class="inline-form">
+                <label>Your account number
+                    <input id="qr-own-account" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" required>
+                </label>
+                <button type="submit">Generate My QR</button>
+            </form>
+            <div id="qr-image-area" class="result-area"></div>
+            <form id="qr-pay-form" class="service-form">
+                <label>Your sender account number
+                    <input id="qr-sender-account" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" required>
+                </label>
+                <label>QR data
+                    <input id="qr-data" placeholder="WHYBANK|ACCOUNT:123456789012" required>
+                </label>
+                <label>Amount (₹)
+                    <input id="qr-amount" type="number" min="0.01" max="1000000" step="0.01" required>
+                </label>
+                <label>Transaction PIN
+                    <input id="qr-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
+                </label>
+                <button type="submit">Pay Using QR</button>
+            </form>
+            <p class="notice">This is an internal WHY BANK QR payment simulation, not UPI or a real payment network.</p>
+        </section>
+
+        <section class="service-panel" id="statements">
+            <h2>Account Statements</h2>
+            <form id="statement-form" class="inline-form">
+                <label>From
+                    <input id="statement-start" type="date" required>
+                </label>
+                <label>To
+                    <input id="statement-end" type="date" required>
+                </label>
+                <button type="submit">Generate Statement</button>
+                <button type="button" id="download-statement">Download PDF</button>
+            </form>
+            <div id="statement-results" class="result-area"></div>
+        </section>
+
+        <section class="service-panel" id="transactions">
+            <h2>Transaction History</h2>
+            <div class="button-row">
+                <button type="button" id="load-history">Load Full History</button>
+                <button type="button" id="load-mini">Load Mini Statement</button>
+            </div>
+            <div id="transactions-results" class="result-area">Select an option to load transactions.</div>
+        </section>
+
+        <section class="service-panel" id="pin">
+            <h2>Transaction PIN</h2>
+            <form id="set-pin-form" class="inline-form">
+                <label>New 4-digit PIN
+                    <input id="new-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
+                </label>
+                <button type="submit">Set PIN</button>
+            </form>
+            <form id="reset-pin-form" class="service-form">
+                <label>Login password
+                    <input id="pin-login-password" type="password" required>
+                </label>
+                <label>New 4-digit PIN
+                    <input id="reset-new-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
+                </label>
+                <button type="submit">Reset PIN</button>
+            </form>
+        </section>
+
+        <section class="service-panel" id="profile">
+            <h2>My Profile</h2>
+            <button type="button" id="load-profile">Load Profile</button>
+            <div id="profile-results" class="result-area">Select Load Profile to view your details.</div>
+        </section>
+
+        <p id="service-message" class="service-message" role="status"></p>
+    </div>
+</div>
+<script src="/static/js/banking.js"></script>
+{% endblock %}
