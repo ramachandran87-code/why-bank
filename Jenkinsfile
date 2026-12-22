@@ -4,7 +4,7 @@ pipeline {
 
     environment {
         APP_IMAGE = "why-bank"
-        DOCKERHUB_USER = "ramdev123"
+        DOCKERHUB_USER = "ramdev8778"
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
 
