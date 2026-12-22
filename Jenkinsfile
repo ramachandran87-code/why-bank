@@ -86,9 +86,15 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        export KUBECONFIG="$KUBECONFIG_FILE"
-                        kubectl get pods -o wide
-                        kubectl get services
+                         kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
+            get deployments -n why-bank
+
+            kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
+            get pods -n why-bank -o wide
+
+            kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
+            rollout status deployment/why-bank \
+            -n why-bank --timeout=180s
                     '''
                 }
             }
