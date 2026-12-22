@@ -62,29 +62,20 @@ pipeline {
                 }
             }
         }
+        stage('Deploy to Kubernetes') {
+    steps {
+        sh '''
+            kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
+            set image deployment/why-bank \
+            why-bank=${DOCKERHUB_USER}/${APP_IMAGE}:${IMAGE_TAG} \
+            -n why-bank
 
-        stage("Deploy to Kubernetes") {
-            steps {
-                withCredentials([
-                    file(
-                        credentialsId: 'whybank-kubeconfig',
-                        variable: 'KUBECONFIG_FILE'
-                    )
-                ]) {
-                    sh '''
-                        export KUBECONFIG="$KUBECONFIG_FILE"
-
-                        kubectl apply -f k8s/
-
-                        kubectl set image deployment/why-bank \
-                          why-bank=${DOCKERHUB_USER}/${APP_IMAGE}:${IMAGE_TAG}
-
-                        kubectl rollout status deployment/why-bank \
-                          --timeout=180s
-                    '''
-                }
-            }
-        }
+            kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
+            rollout status deployment/why-bank \
+            -n why-bank --timeout=180s
+        '''
+    }
+}
 
         stage("Verify Deployment") {
             steps {
