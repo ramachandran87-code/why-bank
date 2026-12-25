@@ -86,7 +86,7 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                         kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
+            kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
             get deployments -n why-bank
 
             kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
@@ -95,7 +95,7 @@ pipeline {
             kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
             rollout status deployment/why-bank \
             -n why-bank --timeout=180s
-                    '''
+        '''
                 }
             }
         }
