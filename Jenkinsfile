@@ -62,37 +62,35 @@ pipeline {
                 }
             }
         }
-        stage('Deploy to Kubernetes') {
-    steps {
-        sh '''
-            kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
-            set image deployment/why-bank \
-            why-bank=${DOCKERHUB_USER}/${APP_IMAGE}:${IMAGE_TAG} \
-            -n why-bank
 
-            kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
-            rollout status deployment/why-bank \
-            -n why-bank --timeout=180s
-        '''
-    }
-}
+        stage("Deploy to Kubernetes") {
+            steps {
+                sh '''
+                    kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
+                    set image deployment/why-bank \
+                    why-bank=${DOCKERHUB_USER}/${APP_IMAGE}:${IMAGE_TAG} \
+                    -n why-bank
+
+                    kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
+                    rollout status deployment/why-bank \
+                    -n why-bank --timeout=180s
+                '''
+            }
+        }
 
         stage("Verify Deployment") {
             steps {
-                withCredentials([
-                    file(
-                        credentialsId: 'whybank-kubeconfig',
-                        variable: 'KUBECONFIG_FILE'
-                    )
-                ]) {
-                    sh '''
-            kubectl --kubeconfig=/var/lib/jenkins/.kube/config get deployments -n why-bank
+                sh '''
+                    kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
+                    get deployments -n why-bank
 
-            kubectl --kubeconfig=/var/lib/jenkins/.kube/config get pods -n why-bank -o wide
+                    kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
+                    get pods -n why-bank -o wide
 
-            kubectl --kubeconfig=/var/lib/jenkins/.kube/config rollout status deployment/why-bank -n why-bank --timeout=180s
-            '''
-                }
+                    kubectl --kubeconfig=/var/lib/jenkins/.kube/config \
+                    rollout status deployment/why-bank \
+                    -n why-bank --timeout=180s
+                '''
             }
         }
     }
